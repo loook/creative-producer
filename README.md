@@ -30,19 +30,23 @@ Scripts do the measuring; Claude makes the judgment calls.
 ## Requirements
 
 - macOS (OCR uses Apple Vision through a small Swift helper).
-- ffmpeg (`brew install ffmpeg`), Xcode command line tools for `swiftc` (`xcode-select --install`), Python 3.10+.
-- About 700 MB of disk: ~240 MB for the Python environment and ~465 MB for the whisper `small` model (in `~/.cache/huggingface`).
+- Xcode command line tools for `swiftc` (`xcode-select --install`, then click Install in the window that opens).
+- [Homebrew](https://brew.sh) to install ffmpeg and Python. Homebrew's installer asks for your Mac password, so run it yourself in Terminal and follow its "Next steps" to add `brew` to your PATH.
+- ffmpeg and Python 3.10+: `brew install ffmpeg python@3.12`. Tested on Python 3.12 only.
+- Disk: about 700 MB once (~240 MB Python environment, ~465 MB whisper `small` model in `~/.cache/huggingface`), plus a working cache per sorted folder in `~/.cache/ads-sort/runs/`. On 35-second test videos the cache took about 0.7 MB per video and it grows with video length; not yet measured on real ads. Keep about 3 GB free for a 1,000-video folder.
 - A Claude client with a shell and file reading: tested with Claude Code in the Claude desktop app.
 
-`setup.sh` checks all of this, creates a virtualenv in `~/.cache/ads-sort/venv`, compiles the OCR helper and downloads the model. Claude runs it on first use; you can also run it yourself:
-
-```bash
-bash skills/competitor-ads-sort/setup.sh
-```
+`setup.sh` checks all of this (and says exactly what to install if something is missing), creates a virtualenv in `~/.cache/ads-sort/venv`, compiles the OCR helper and downloads the model.
 
 ## Install
 
-**Claude Code:** load the repo as a plugin, or copy the skill folder into your skills directory.
+**Easiest:** open Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal) and say:
+
+> Install the competitor-ads-sort skill from https://github.com/loook/competitor-ads-sort into ~/.claude/skills and run its setup.sh.
+
+Claude clones the repo, copies the skill and runs the setup. You step in only if the Xcode tools or Homebrew are missing (see Requirements).
+
+**By hand:** load the repo as a plugin, or copy the skill folder into your skills directory.
 
 ```bash
 claude --plugin-dir /path/to/competitor-ads-sort
@@ -51,6 +55,20 @@ claude --plugin-dir /path/to/competitor-ads-sort
 ```bash
 cp -R skills/competitor-ads-sort ~/.claude/skills/
 ```
+
+**Upgrading from an older copy:** delete the old folder first, so leftovers from earlier versions (an old `.venv`, extra scripts) do not mix with the new files. Check what is in it before deleting.
+
+```bash
+rm -rf ~/.claude/skills/competitor-ads-sort
+```
+
+Then run setup once (Claude also runs it on first use if it is missing):
+
+```bash
+bash ~/.claude/skills/competitor-ads-sort/setup.sh
+```
+
+**Restart the Claude Code session after installing**, so it picks up the new skill.
 
 ## Usage
 
@@ -73,7 +91,7 @@ Claude runs the analysis, reads all contact sheets, proposes formats and familie
 
 ## Cost and scale
 
-From earlier runs on Apple Silicon: `extract.py` takes about 2 minutes per 200 videos and `asr.py` 10 to 15 minutes per 200 videos. `sim.py` grows with the square of the number of videos. The skill has been used on folders of up to about 1,150 videos. Claude reads one contact sheet per 12 videos, so token use grows with the folder size.
+From earlier runs on Apple Silicon: a folder of 200 videos takes about 20 to 30 minutes end to end, of which `extract.py` takes about 2 minutes and `asr.py` 10 to 15 minutes. `sim.py` grows with the square of the number of videos. The skill has been used on folders of up to about 1,150 videos. Claude reads one contact sheet per 12 videos, so token use grows with the folder size.
 
 ## Known limits
 
