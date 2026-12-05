@@ -1,0 +1,5 @@
+{
+  "name": "competitor-ads-sort",
+  "version": "1.0.0",
+  "description": "Sort a folder of downloaded competitor video ads into formats and scenarios: duplicates, re-encodes, footage versions, hook variants and art styles. macOS, local files only."
+}
