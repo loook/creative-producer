@@ -1,6 +1,6 @@
 ---
-name: competitor-ads-sort
-description: "Analyze, not create: reverse-engineer a competitor's video ad library. Sorts a folder of downloaded competitor video ads (hundreds of Meta Ad Library mp4 files, or TikTok, Foreplay and other downloads) into formats and scripts, flags exact duplicates, re-encodes, footage versions, hook variants and art styles, and summarizes what the competitor varies and tests. Use when the user says \"sort this folder of ads\", \"organize competitor videos\", \"analyze this folder of creatives\", \"what is this competitor testing\", \"break down their creatives\", «розклади папку», «розсортуй відоси конкурента», «проаналізуй папку з креативами», or /competitor-ads-sort <path>. Not for making new ads. macOS only, local files."
+name: creative-producer
+description: "Analyze, not create: reverse-engineer a competitor's video ad library. Sorts a folder of downloaded competitor video ads (hundreds of Meta Ad Library mp4 files, or TikTok, Foreplay and other downloads) into formats and scripts, flags exact duplicates, re-encodes, footage versions, hook variants and art styles, and summarizes what the competitor varies and tests. Use when the user says \"sort this folder of ads\", \"organize competitor videos\", \"analyze this folder of creatives\", \"what is this competitor testing\", \"break down their creatives\", «розклади папку», «розсортуй відоси конкурента», «проаналізуй папку з креативами», or /creative-producer <path>. Not for making new ads. macOS only, local files."
 ---
 
 # Sort a folder of competitor video ads

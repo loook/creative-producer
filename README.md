@@ -1,4 +1,4 @@
-# Competitor ads sort
+# Creative producer
 
 A Claude skill that takes a folder of downloaded competitor video ads (for example a few hundred Meta Ad Library mp4 files named `Ad Library - - <date> <time>_N.mp4`) and sorts it into `FORMAT / SCENARIO / file`. Along the way it finds exact duplicates and re-encodes, different footage of the same script, different opening lines (hooks), different packaging of the same hook, and art styles, and it names every file so those differences are readable at a glance.
 
@@ -42,30 +42,30 @@ Scripts do the measuring; Claude makes the judgment calls.
 
 **Easiest:** open Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal) and say:
 
-> Install the competitor-ads-sort skill from https://github.com/loook/competitor-ads-sort into ~/.claude/skills and run its setup.sh.
+> Install the creative-producer skill from https://github.com/loook/creative-producer into ~/.claude/skills and run its setup.sh.
 
 Claude clones the repo, copies the skill and runs the setup. You step in only if the Xcode tools or Homebrew are missing (see Requirements).
 
 **By hand:** load the repo as a plugin, or copy the skill folder into your skills directory.
 
 ```bash
-claude --plugin-dir /path/to/competitor-ads-sort
+claude --plugin-dir /path/to/creative-producer
 ```
 
 ```bash
-cp -R skills/competitor-ads-sort ~/.claude/skills/
+cp -R skills/creative-producer ~/.claude/skills/
 ```
 
 **Upgrading from an older copy:** delete the old folder first, so leftovers from earlier versions (an old `.venv`, extra scripts) do not mix with the new files. Check what is in it before deleting.
 
 ```bash
-rm -rf ~/.claude/skills/competitor-ads-sort
+rm -rf ~/.claude/skills/creative-producer
 ```
 
 Then run setup once (Claude also runs it on first use if it is missing):
 
 ```bash
-bash ~/.claude/skills/competitor-ads-sort/setup.sh
+bash ~/.claude/skills/creative-producer/setup.sh
 ```
 
 **Restart the Claude Code session after installing**, so it picks up the new skill.
@@ -75,7 +75,7 @@ bash ~/.claude/skills/competitor-ads-sort/setup.sh
 Ask Claude in plain words, for example:
 - "Sort the competitor videos in ~/Downloads/BrandX."
 - "Analyze this folder of creatives and find the duplicates."
-- `/competitor-ads-sort ~/Downloads/BrandX`
+- `/creative-producer ~/Downloads/BrandX`
 
 Claude runs the analysis, reads all contact sheets, proposes formats and families, shows you the plan and asks before moving any file.
 
@@ -83,7 +83,7 @@ Claude runs the analysis, reads all contact sheets, proposes formats and familie
 
 | File | Purpose |
 |---|---|
-| `skills/competitor-ads-sort/SKILL.md` | The skill: steps, the `families.json` format, naming, pitfalls |
+| `skills/creative-producer/SKILL.md` | The skill: steps, the `families.json` format, naming, pitfalls |
 | `scripts/*.py`, `scripts/ocr.swift` | The pipeline steps above |
 | `setup.sh`, `requirements.txt` | One-time environment setup |
 | `templates/README-template.md` | Structure of the `_README.md` written into the sorted folder |

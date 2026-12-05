@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-time setup for competitor-ads-sort (macOS). Safe to rerun.
+# One-time setup for creative-producer (macOS). Safe to rerun.
 # Creates a Python venv in $ADS_SORT_HOME/venv (default ~/.cache/ads-sort/venv), installs the requirements,
 # compiles the Vision OCR helper and downloads the whisper model (about 480 MB for "small").
 set -euo pipefail

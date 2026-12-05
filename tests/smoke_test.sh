@@ -4,9 +4,9 @@
 # corrupt file; runs every step; checks duplicates, the moved layout, the rerun guards and that _undo.sh restores it.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SK="$ROOT/skills/competitor-ads-sort/scripts"
+SK="$ROOT/skills/creative-producer/scripts"
 PY="${PY:-${ADS_SORT_HOME:-$HOME/.cache/ads-sort}/venv/bin/python}"
-[ -x "$PY" ] || { echo "run skills/competitor-ads-sort/setup.sh first"; exit 1; }
+[ -x "$PY" ] || { echo "run skills/creative-producer/setup.sh first"; exit 1; }
 W="$(mktemp -d)"; D="$W/Test Brand"; mkdir -p "$D" "$W/src"
 export ADS_SORT_HOME="$W/home"; mkdir -p "$ADS_SORT_HOME"
 [ -n "${KEEP:-}" ] && echo "keeping $W" || trap 'rm -rf "$W"' EXIT
