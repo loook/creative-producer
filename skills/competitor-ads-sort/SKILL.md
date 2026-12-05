@@ -1,6 +1,6 @@
 ---
 name: competitor-ads-sort
-description: Sort a folder of downloaded competitor video ads (for example hundreds of Meta Ad Library mp4 files) into formats and scenarios, and find exact duplicates, re-encodes, footage versions, hook variants and art styles. Use when the user says "sort this folder of ads", "organize competitor videos", "analyze this folder of creatives", or /competitor-ads-sort <path>. macOS only.
+description: "Analyze, not create: reverse-engineer a competitor's video ad library. Sorts a folder of downloaded competitor video ads (hundreds of Meta Ad Library mp4 files, or TikTok, Foreplay and other downloads) into formats and scripts, flags exact duplicates, re-encodes, footage versions, hook variants and art styles, and summarizes what the competitor varies and tests. Use when the user says \"sort this folder of ads\", \"organize competitor videos\", \"analyze this folder of creatives\", \"what is this competitor testing\", \"break down their creatives\", «розклади папку», «розсортуй відоси конкурента», «проаналізуй папку з креативами», or /competitor-ads-sort <path>. Not for making new ads. macOS only, local files."
 ---
 
 # Sort a folder of competitor video ads
